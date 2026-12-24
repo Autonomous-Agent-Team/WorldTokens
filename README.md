@@ -111,7 +111,7 @@ bash examples/LIBERO-Plus/eval_libero_plus.sh
 
 - **Common overrides**: Select subsets via `SUITES="libero_10"` or `CATEGORIES="Camera Viewpoints"`, shard across GPUs via `GPUS="0 1 2 3"` and `SHARDS_PER_SUITE=4` (or `SHARDS_PER_CATEGORY=4`), separate MuJoCo rendering via `RENDER_GPUS="4 5 6 7"`, or fall back to CPU rendering with `MUJOCO_GL=osmesa`. See the header comments in each script for all options.
 - **Resume & outputs**: Results default to `results/libero` and `results/libero_plus`; rerun with the same `OUTPUT_ROOT` to resume, or set a new `OUTPUT_ROOT` for a fresh run.
-- **Standalone tools**: See `deployment/model_server/server_policy.py` (WebSocket policy server), `scripts/benchmark_latency.py` (latency benchmark), and `scripts/check_checkpoint.py` (CPU checkpoint check).
+- **Standalone tools**: See `deployment/model_server/server_policy.py` (WebSocket policy server), `scripts/benchmark_latency.py` (latency benchmark; pass `--compile` for compiled-graph H100 latency ~67 ms vs ~113 ms eager), and `scripts/check_checkpoint.py` (CPU checkpoint check).
 
 ---
 

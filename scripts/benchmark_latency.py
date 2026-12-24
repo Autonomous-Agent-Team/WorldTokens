@@ -22,17 +22,34 @@ def main() -> None:
     parser.add_argument("--cuda", type=int, default=0)
     parser.add_argument("--warmup", type=int, default=15)
     parser.add_argument("--iters", type=int, default=100)
-    parser.add_argument("--compile", action="store_true", help="Compile World Adapter & Action Head with torch.compile.")
+    parser.add_argument(
+        "--compile",
+        action="store_true",
+        help="Compile Qwen3-VL decoder layers, World Adapter, and Action Head with torch.compile (reduce-overhead).",
+    )
     args = parser.parse_args()
 
     device = torch.device(f"cuda:{args.cuda}")
     torch.cuda.set_device(device)
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.allow_tf32 = True
     torch.set_num_threads(4)
 
     vla = baseframework.from_pretrained(args.ckpt_path).to(torch.bfloat16).to(device).eval()
+    vla.qwen_vl_interface.model.config.use_cache = False
+    if hasattr(vla.qwen_vl_interface.model.config, "text_config"):
+        vla.qwen_vl_interface.model.config.text_config.use_cache = False
+
     if args.compile:
-        vla.world_model_bridge.query_stack = torch.compile(vla.world_model_bridge.query_stack)
-        vla.action_model.model = torch.compile(vla.action_model.model)
+        lm = vla.qwen_vl_interface.model.model.language_model
+        for idx in range(len(lm.layers)):
+            lm.layers[idx] = torch.compile(lm.layers[idx], mode="reduce-overhead")
+        vla.world_model_bridge.query_stack = torch.compile(
+            vla.world_model_bridge.query_stack, mode="reduce-overhead"
+        )
+        vla.action_model.predict_action = torch.compile(
+            vla.action_model.predict_action, mode="reduce-overhead"
+        )
 
     rng = np.random.default_rng(0)
     primary = rng.integers(0, 256, size=(224, 224, 3), dtype=np.uint8)
@@ -40,6 +57,8 @@ def main() -> None:
     instruction = "put both the alphabet soup and the tomato sauce in the basket"
 
     for i in range(args.warmup):
+        if args.compile:
+            torch.compiler.cudagraph_mark_step_begin()
         vla.predict_action(batch_images=[[primary, wrist]], instructions=[instruction], seed=i)
     torch.cuda.synchronize(device)
 
@@ -47,6 +66,8 @@ def main() -> None:
     for i in range(args.iters):
         torch.cuda.synchronize(device)
         t0 = time.perf_counter()
+        if args.compile:
+            torch.compiler.cudagraph_mark_step_begin()
         out = vla.predict_action(batch_images=[[primary, wrist]], instructions=[instruction], seed=1000 + i)
         torch.cuda.synchronize(device)
         times_ms.append((time.perf_counter() - t0) * 1000.0)
