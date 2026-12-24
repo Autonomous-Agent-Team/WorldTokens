@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "world-tokens"
+version = "1.0.0"
+description = "World Tokens: Enhancing Embodied Policies with Training-Time World Modeling (ICLR 2027)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Qu Tang"},
+    {name = "Benhui Zhuang"},
+    {name = "Bo Yuan"},
+    {name = "Xue Yu"},
+    {name = "Longteng Guo"},
+    {name = "Junlan Feng"},
+]
+keywords = [
+    "vision-language-action",
+    "world-models",
+    "robot-learning",
+    "embodied-ai",
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["starVLA*", "deployment*"]
+exclude = [
+    "checkpoints*",
+    "examples*",
+    "logs*",
+    "playground*",
+    "results*",
+    "scripts*",
+    "tests*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

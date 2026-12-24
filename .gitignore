@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+
+# Checkpoints, datasets, evaluation outputs & logs
+checkpoints/
+playground/
+results/
+logs/
+wandb/
+third_party/
+*.pt
+*.pth
+*.safetensors
+*.mp4
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.tmp
+*.bak

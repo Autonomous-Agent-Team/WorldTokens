@@ -1,0 +1,12 @@
+setuptools>=64.0
+wheel
+transformers>=4.57.1,<4.58.0
+accelerate>=1.2.0
+diffusers>=0.30.0
+einops>=0.8.0
+omegaconf>=2.3.0
+pillow>=10.0.0
+numpy>=1.24.0,<2.3.0
+scipy>=1.10.0
+websockets>=13.0
+msgpack>=1.0.5
