@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://world-tokens.github.io/"><img src="https://img.shields.io/badge/Project-Page-blue" alt="Project Page" /></a>
-  <a href="https://arxiv.org/abs/2608.09730"><img src="https://img.shields.io/badge/arXiv-2608.09730-b31b1b" alt="arXiv" /></a>
+  <a href="https://openreview.net/forum?id=tEwr6dq6X9"><img src="https://img.shields.io/badge/OpenReview-ICLR%202027-8c1b13" alt="OpenReview" /></a>
   <a href="https://huggingface.co/redherring21/WorldTokens"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoint-yellow" alt="Hugging Face" /></a>
 </p>
 
@@ -137,6 +137,7 @@ Original World Tokens code and weights are [MIT-licensed](LICENSE); adapted NVID
   title     = {World Tokens: Enhancing Embodied Policies with Training-Time World Modeling},
   author    = {Tang, Qu and Zhuang, Benhui and Yuan, Bo and Yu, Xue and Guo, Longteng and Feng, Junlan},
   booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027}
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=tEwr6dq6X9}
 }
 ```
