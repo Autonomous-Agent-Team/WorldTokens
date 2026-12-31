@@ -12,6 +12,7 @@
   <a href="https://world-tokens.github.io/"><img src="https://img.shields.io/badge/Project-Page-blue" alt="Project Page" /></a>
   <a href="https://openreview.net/forum?id=tEwr6dq6X9"><img src="https://img.shields.io/badge/OpenReview-ICLR%202027-8c1b13" alt="OpenReview" /></a>
   <a href="https://huggingface.co/redherring21/WorldTokens"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoint-yellow" alt="Hugging Face" /></a>
+  <a href="https://modelscope.cn/models/redherringcn/WorldTokens"><img src="https://img.shields.io/badge/ModelScope-Checkpoint-624aff" alt="ModelScope" /></a>
 </p>
 
 <div align="center">
@@ -20,7 +21,7 @@
 
 **World Tokens** transfers physical dynamics supervision from a pretrained video world model into a fast vision-language-action (VLA) policy **without running any video model at test time**. During training, a ~0.5B **World Adapter** maps Qwen3-VL hidden states into $K=256$ **world tokens** that simultaneously serve as the Action Expert's sole visual-language context and the conditioning for a future-video denoiser (given only a coarse edge-map layout cue). At deployment, the entire video branch is removed—running through `Qwen3-VL-2B` → `World Adapter` → `Flow-Matching DiT-B` at **~62 ms per 8-step action chunk** on a single H100 GPU.
 
-This release provides inference and evaluation on **LIBERO** and **LIBERO-Plus** using the self-contained **6.20 GB** [`WorldTokens-2B-LIBERO`](https://huggingface.co/redherring21/WorldTokens/tree/main/WorldTokens-2B-LIBERO) checkpoint (no separate Qwen3-VL or Cosmos download required).
+This release provides inference and evaluation on **LIBERO** and **LIBERO-Plus** using the self-contained **6.20 GB** `WorldTokens-2B-LIBERO` checkpoint ([Hugging Face](https://huggingface.co/redherring21/WorldTokens/tree/main/WorldTokens-2B-LIBERO) · [ModelScope](https://modelscope.cn/models/redherringcn/WorldTokens/files); no separate Qwen3-VL or Cosmos download required).
 
 ---
 
@@ -57,7 +58,9 @@ conda create -n world_tokens python=3.10 -y && conda activate world_tokens
 pip install torch torchvision -r requirements.txt
 pip install flash-attn --no-build-isolation && pip install -e .
 
+# Download checkpoint from Hugging Face (or ModelScope in CN):
 hf download redherring21/WorldTokens --include "WorldTokens-2B-LIBERO/*" --local-dir checkpoints
+# modelscope download --model redherringcn/WorldTokens --include "WorldTokens-2B-LIBERO/*" --local_dir checkpoints
 ```
 
 **2. Simulator environment (`libero`, Python 3.8)**
